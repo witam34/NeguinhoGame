@@ -1,0 +1,1919 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quem é esse neguinho?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Antique&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================
+       ENSO · QUEM SOU EU?  —  papel washi, tinta sumi, carimbo
+       ========================================================== */
+    :root {
+      --washi: #ece3d0;
+      --washi-2: #e2d6bd;
+      --sumi: #17130f;
+      --sumi-soft: #3a322a;
+      --shu: #c9341c;
+      --ouro: #9b7a45;
+      --serif: 'Shippori Mincho', 'Zen Antique', Georgia, 'Times New Roman', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--serif);
+      color: var(--sumi);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(1200px 700px at 78% 12%, rgba(255, 255, 255, .55), transparent 60%),
+        radial-gradient(900px 600px at 10% 100%, var(--washi-2), transparent 70%),
+        var(--washi);
+    }
+
+    /* grão de papel */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: .38;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    .fundo {
+      position: fixed;
+      right: -4vw;
+      top: -6vh;
+      font-family: 'Zen Antique', var(--serif);
+      font-size: min(78vw, 820px);
+      line-height: 1;
+      color: var(--sumi);
+      opacity: .045;
+      pointer-events: none;
+      user-select: none;
+      writing-mode: vertical-rl;
+    }
+
+    /* layout */
+    .palco {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: clamp(20px, 5vw, 72px);
+      min-height: 100vh;
+      align-items: center;
+    }
+
+    .titulo {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-weight: 800;
+      letter-spacing: .35em;
+      font-size: clamp(28px, 5vw, 54px);
+      border-right: 1px solid var(--sumi);
+      padding-right: clamp(14px, 2.4vw, 28px);
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .titulo small {
+      font-size: .26em;
+      font-weight: 400;
+      letter-spacing: .6em;
+      color: var(--sumi-soft);
+    }
+
+    .titulo .carimbo-mini {
+      writing-mode: horizontal-tb;
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--shu);
+      color: var(--shu);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      letter-spacing: 0;
+      font-weight: 800;
+      transform: rotate(-6deg);
+      border-radius: 4px;
+    }
+
+    main {
+      display: grid;
+      gap: 24px;
+    }
+
+    .topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--sumi-soft);
+    }
+
+    .topo b {
+      font-size: 28px;
+      letter-spacing: .05em;
+      color: var(--sumi);
+      font-weight: 800;
+    }
+
+    .vidas {
+      color: var(--shu) !important;
+      letter-spacing: .15em !important;
+      transition: transform .3s;
+    }
+
+    .vidas .perdida {
+      opacity: .22;
+    }
+
+    .vidas.golpe {
+      animation: golpe .5s;
+    }
+
+    @keyframes golpe {
+      30% {
+        transform: scale(1.35) rotate(-6deg);
+      }
+
+      60% {
+        transform: scale(.9);
+      }
+    }
+
+    .ferramentas {
+      display: flex;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 10px 0;
+      border-top: 1px solid rgba(23, 19, 15, .25);
+      border-bottom: 1px solid rgba(23, 19, 15, .25);
+    }
+
+    .ferramentas label {
+      font-size: 11px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--sumi-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select {
+      font-family: var(--serif);
+      font-size: 15px;
+      background: transparent;
+      color: var(--sumi);
+      border: 0;
+      border-bottom: 1.5px solid var(--sumi);
+      padding: 2px 4px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: var(--shu);
+    }
+
+    /* ensō + dicas */
+    .cena {
+      display: grid;
+      grid-template-columns: minmax(220px, 300px) 1fr;
+      gap: clamp(20px, 4vw, 48px);
+      align-items: center;
+    }
+
+    .enso {
+      position: relative;
+      aspect-ratio: 1;
+      width: 100%;
+      max-width: 300px;
+      margin: auto;
+    }
+
+    .enso svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .enso .anel {
+      fill: none;
+      stroke: var(--sumi);
+      stroke-width: 15;
+      stroke-linecap: round;
+      transform: rotate(-100deg);
+      transform-origin: 50% 50%;
+      transition: stroke-dashoffset 1.3s cubic-bezier(.6, .05, .2, 1), stroke .6s;
+    }
+
+    .enso .sombra {
+      fill: none;
+      stroke: rgba(23, 19, 15, .08);
+      stroke-width: 15;
+    }
+
+    .enso .centro {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .enso .centro span {
+      display: block;
+      font-family: 'Zen Antique', var(--serif);
+      font-size: clamp(54px, 9vw, 84px);
+      line-height: 1;
+    }
+
+    .enso .centro em {
+      font-style: normal;
+      font-size: 12px;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--sumi-soft);
+    }
+
+    .enso.certo .anel {
+      stroke: var(--shu);
+    }
+
+    .carregando .enso {
+      animation: respira 1.8s ease-in-out infinite;
+    }
+
+    @keyframes respira {
+      50% {
+        opacity: .45;
+        transform: scale(.97);
+      }
+    }
+
+    .coluna {
+      display: grid;
+      gap: 14px;
+    }
+
+    .pistas {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      min-height: 240px;
+      align-content: start;
+    }
+
+    .pistas li {
+      position: relative;
+      padding: 14px 18px 14px 58px;
+      font-size: clamp(17px, 2.1vw, 21px);
+      line-height: 1.55;
+      border-top: 1px solid rgba(23, 19, 15, .35);
+    }
+
+    .pistas li::before {
+      content: attr(data-n);
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--sumi);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .pistas li.bloqueada {
+      color: rgba(23, 19, 15, .28);
+      font-style: italic;
+      letter-spacing: .2em;
+      font-size: 14px;
+      text-transform: uppercase;
+      padding-top: 20px;
+    }
+
+    .pistas li.bloqueada::before {
+      border-style: dashed;
+      border-color: rgba(23, 19, 15, .28);
+    }
+
+    .pistas li.nova {
+      background: linear-gradient(90deg, rgba(201, 52, 28, .09), transparent 70%);
+      animation: surge .9s both;
+    }
+
+    @keyframes surge {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .status {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-style: italic;
+      color: var(--sumi-soft);
+      font-size: 16px;
+    }
+
+    .status.erro {
+      color: var(--shu);
+    }
+
+    /* formulário */
+    #form {
+      display: flex;
+      gap: 14px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .campo {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .campo label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: var(--sumi-soft);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid var(--sumi);
+      font-family: var(--serif);
+      font-size: clamp(22px, 3.4vw, 32px);
+      padding: 6px 2px;
+      color: var(--sumi);
+      outline: none;
+      transition: border-color .3s, letter-spacing .4s;
+    }
+
+    input:focus {
+      border-color: var(--shu);
+      letter-spacing: .04em;
+    }
+
+    input::placeholder {
+      color: rgba(23, 19, 15, .3);
+      font-style: italic;
+    }
+
+    input:disabled {
+      opacity: .4;
+    }
+
+    .campo.erro {
+      animation: treme .45s;
+    }
+
+    @keyframes treme {
+      20% {
+        transform: translateX(-9px);
+      }
+
+      40% {
+        transform: translateX(8px);
+      }
+
+      60% {
+        transform: translateX(-5px);
+      }
+
+      80% {
+        transform: translateX(3px);
+      }
+    }
+
+    .btn {
+      font-family: var(--serif);
+      font-size: 15px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 13px 22px;
+      border: 1.5px solid var(--sumi);
+      background: var(--sumi);
+      color: var(--washi);
+      transition: transform .2s, background .3s, color .3s, opacity .3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--shu);
+      border-color: var(--shu);
+    }
+
+    .btn.vazio {
+      background: transparent;
+      color: var(--sumi);
+    }
+
+    .btn.vazio:hover {
+      background: var(--sumi);
+      color: var(--washi);
+      border-color: var(--sumi);
+    }
+
+    .btn.mini {
+      font-size: 12px;
+      padding: 8px 14px;
+      letter-spacing: .2em;
+    }
+
+    .btn[aria-pressed="true"] {
+      background: var(--shu);
+      border-color: var(--shu);
+      color: var(--washi);
+    }
+
+    .btn:disabled {
+      opacity: .35;
+      pointer-events: none;
+    }
+
+    .dica {
+      min-height: 1.6em;
+      font-size: 15px;
+      color: var(--shu);
+      font-style: italic;
+    }
+
+    .fonte {
+      font-size: 12px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(23, 19, 15, .5);
+      min-height: 1.4em;
+    }
+
+    .rodape {
+      font-size: 12px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(23, 19, 15, .45);
+    }
+
+    /* revelação */
+    .veu {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-y: auto;
+      background: rgba(236, 227, 208, .93);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .5s;
+    }
+
+    .veu.on {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .rolo {
+      text-align: center;
+      max-width: 520px;
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+      position: relative;
+    }
+
+    .retrato {
+      width: 170px;
+      height: 240px;
+      object-fit: cover;
+      border: 1px solid var(--sumi);
+      box-shadow: 8px 8px 0 rgba(23, 19, 15, .12);
+      filter: grayscale(1) contrast(1.1);
+      transition: filter 1.4s .6s;
+    }
+
+    .veu.on .retrato {
+      filter: none;
+    }
+
+    .hanko {
+      position: absolute;
+      top: -14px;
+      right: -26px;
+      width: 104px;
+      height: 104px;
+      border: 4px solid var(--shu);
+      color: var(--shu);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-family: 'Zen Antique', var(--serif);
+      font-size: 44px;
+      line-height: 1.05;
+      transform: rotate(-8deg) scale(2.2);
+      opacity: 0;
+      box-shadow: inset 0 0 0 3px var(--washi), inset 0 0 0 5px var(--shu);
+      filter: url(#aspero);
+    }
+
+    .veu.on .hanko {
+      animation: carimbar .55s .25s cubic-bezier(.2, 1.4, .4, 1) forwards;
+    }
+
+    @keyframes carimbar {
+      to {
+        transform: rotate(-8deg) scale(1);
+        opacity: .93;
+      }
+    }
+
+    .rolo.fim .hanko {
+      position: static;
+      width: 150px;
+      height: 150px;
+      font-size: 60px;
+      margin-bottom: 6px;
+    }
+
+    .rolo h2 {
+      font-size: clamp(28px, 6vw, 46px);
+      font-weight: 800;
+      letter-spacing: .04em;
+      line-height: 1.1;
+    }
+
+    .rolo .kanji {
+      font-family: 'Zen Antique', var(--serif);
+      font-size: 20px;
+      color: var(--sumi-soft);
+      letter-spacing: .2em;
+      min-height: 1em;
+    }
+
+    .rolo .obra {
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: var(--sumi-soft);
+    }
+
+    .rolo p {
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .rolo a {
+      color: var(--shu);
+      font-size: 13px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      text-underline-offset: 4px;
+    }
+
+    .pontos {
+      font-size: 14px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--ouro);
+    }
+
+    .acoes {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 820px) {
+      .palco {
+        grid-template-columns: 1fr;
+      }
+
+      .titulo {
+        writing-mode: horizontal-tb;
+        border-right: 0;
+        border-bottom: 1px solid var(--sumi);
+        padding: 0 0 12px;
+        letter-spacing: .3em;
+        justify-content: space-between;
+      }
+
+      .titulo small {
+        letter-spacing: .4em;
+      }
+
+      .cena {
+        grid-template-columns: 1fr;
+      }
+
+      .hanko {
+        right: -8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="pincel" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="t" />
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="9" />
+    </filter>
+    <filter id="aspero">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="9" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d" />
+      <feComponentTransfer in="n" result="m">
+        <feFuncA type="discrete" tableValues="1 1 1 .55 1 1" />
+      </feComponentTransfer>
+      <feComposite in="d" in2="m" operator="in" />
+    </filter>
+  </svg>
+
+  <div class="fundo" aria-hidden="true">謎</div>
+
+  <div class="palco">
+    <aside class="titulo" aria-label="Enso">
+      <span>円相　誰</span>
+      <small>QUEM SOU EU</small>
+      <div class="carimbo-mini">誰</div>
+    </aside>
+
+    <main>
+      <div class="topo">
+        <div>Rodada <b id="rodada">1</b> / <span id="total">3</span></div>
+        <div>Vidas <b class="vidas" id="vidas">♥♥♥</b></div>
+        <div>Tinta acumulada <b id="placar">0</b></div>
+      </div>
+
+      <div class="ferramentas">
+        <label for="selRodadas">Rodadas
+          <select id="selRodadas">
+            <option value="3" selected>3</option>
+            <option value="5">5</option>
+            <option value="8">8</option>
+            <option value="10">10</option>
+          </select>
+        </label>
+        <button class="btn mini vazio" type="button" id="btnTraduzir" aria-pressed="true">Traduzir dicas: sim</button>
+        <button class="btn mini vazio" type="button" id="btnReiniciar">Recomeçar</button>
+      </div>
+
+      <section class="cena">
+        <div class="enso" id="enso">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="sombra" cx="100" cy="100" r="80" />
+            <circle class="anel" id="anel" cx="100" cy="100" r="80" filter="url(#pincel)" />
+          </svg>
+          <div class="centro">
+            <div><span id="cn">…</span><em>dicas reveladas</em></div>
+          </div>
+        </div>
+
+        <div class="coluna">
+          <div class="status" id="status" hidden>
+            <span id="statusTxt"></span>
+            <button class="btn mini vazio" type="button" id="tentar" hidden>Tentar de novo</button>
+          </div>
+          <ol class="pistas" id="pistas" aria-live="polite"></ol>
+        </div>
+      </section>
+
+      <div id="form" role="group" aria-label="Palpite">
+        <div class="campo" id="campo">
+          <label for="palpite">Seu palpite</label>
+          <input id="palpite" autocomplete="off" placeholder="escreva o nome do personagem…">
+        </div>
+        <button class="btn" type="button" id="btnTinta">Soltar tinta</button>
+        <button class="btn vazio" type="button" id="pedir">Próxima dica</button>
+        <button class="btn vazio" type="button" id="pular">Pular (2)</button>
+        <button class="btn vazio" type="button" id="desistir">Desistir</button>
+      </div>
+
+      <div class="dica" id="dica"></div>
+      <div class="fonte" id="fonte"></div>
+      <div class="rodape">3 dicas, 1 personagem. Menos dicas, mais tinta.</div>
+    </main>
+  </div>
+
+  <div class="veu" id="veu">
+    <div class="rolo" id="rolo">
+      <div class="hanko" id="hanko">正解</div>
+      <img class="retrato" id="retrato" alt="" hidden>
+      <div class="obra" id="obra"></div>
+      <h2 id="nome"></h2>
+      <div class="kanji" id="kanji"></div>
+      <p id="texto"></p>
+      <div class="pontos" id="ganho"></div>
+      <a id="mal" href="#" target="_blank" rel="noopener" hidden>Ver no AniList</a>
+      <div class="acoes">
+        <button class="btn" id="seguir" type="button">Próxima rodada</button>
+        <button class="btn vazio" id="copiar" type="button" hidden>Copiar resultado</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* ==========================================================
+       CONFIGURAÇÃO
+       Dados: AniList GraphQL API (https://graphql.anilist.co), gratuita e sem chave.
+       ========================================================== */
+    const API = 'https://graphql.anilist.co';
+    const PREFIXO = 'enso:';
+    const CACHE_TTL = 24 * 60 * 60 * 1000; // 24h de cache local
+    const INTERVALO = 700;                 // ms entre chamadas (o AniList permite ~30 por minuto sem login)
+    const TIMEOUT = 4000;                  // ms por chamada
+    const LIMITE_API = 9000;               // ms máximos para a API entregar um personagem
+    const VIDAS = 3;                       // erros permitidos antes de "morrer"
+    const PAGINAS = 25;                    // sorteia entre os ~625 personagens mais favoritados do AniList
+    const N_DICAS = 3;
+    const MAX_FRASE = 200;
+    const STOP = new Set(['the', 'and', 'von', 'van', 'der', 'den', 'del', 'las', 'los', 'san', 'sama', 'kun', 'chan']);
+
+    /* ==========================================================
+       PERSONAGENS LOCAIS (reserva se o AniList estiver fora do ar)
+       ========================================================== */
+    const LOCAL = [
+      {
+        nome: 'Naruto Uzumaki', obra: 'Naruto', alias: ['naruto', 'uzumaki naruto'],
+        dicas: [
+          'Seu cabelo é loiro e espetado.',
+          'Tem três marcas parecidas com bigodes em cada bochecha.',
+          'Carrega uma raposa de nove caudas selada dentro de si e sonha em ser Hokage.'
+        ]
+      },
+      {
+        nome: 'Monkey D. Luffy', obra: 'One Piece', alias: ['luffy', 'monkey d luffy', 'monkey luffy'],
+        dicas: [
+          'Seu cabelo é preto e curto, e tem uma cicatriz sob o olho esquerdo.',
+          'Usa um chapéu de palha e seu corpo estica como borracha.',
+          'Quer ser o Rei dos Piratas.'
+        ]
+      },
+      {
+        nome: 'Son Goku', obra: 'Dragon Ball', alias: ['goku', 'son goku', 'kakaroto'],
+        dicas: [
+          'Seu cabelo é preto e espetado, mas pode ficar dourado.',
+          'Nasceu como um guerreiro de uma raça alienígena, mas foi criado na Terra.',
+          'Voa, solta o Kamehameha e adora lutar e comer.'
+        ]
+      },
+      {
+        nome: 'Rem', obra: 'Re:Zero', alias: ['rem'],
+        dicas: [
+          'Seu cabelo é azul e curto, cobrindo um dos olhos.',
+          'Trabalha como empregada numa mansão e tem uma irmã gêmea.',
+          'É uma oni que luta com uma maça de ferro com espinhos.'
+        ]
+      },
+      {
+        nome: 'Roronoa Zoro', obra: 'One Piece', alias: ['zoro', 'roronoa zoro', 'zorro'],
+        dicas: [
+          'Seu cabelo é verde e curto.',
+          'Usa três espadas, uma delas na boca.',
+          'Tem péssimo senso de direção e quer ser o maior espadachim do mundo.'
+        ]
+      },
+      {
+        nome: 'Levi Ackerman', obra: 'Attack on Titan', alias: ['levi', 'levi ackerman', 'rivaille'],
+        dicas: [
+          'Seu cabelo é preto e curto, e ele é bem baixinho.',
+          'É obcecado por limpeza e é o soldado mais forte da humanidade.',
+          'Luta com lâminas e equipamento de manobra tridimensional contra titãs.'
+        ]
+      },
+      {
+        nome: 'Saitama', obra: 'One Punch Man', alias: ['saitama', 'caped baldy'],
+        dicas: [
+          'Ele não tem cabelo nenhum.',
+          'Treinou com flexões, abdominais e corrida todos os dias.',
+          'Derrota qualquer inimigo com um único soco e vive entediado.'
+        ]
+      },
+      {
+        nome: 'Tanjiro Kamado', obra: 'Demon Slayer', alias: ['tanjiro', 'tanjiro kamado', 'kamado tanjiro'],
+        dicas: [
+          'Seu cabelo é castanho-avermelhado e ele tem uma cicatriz na testa.',
+          'Usa brincos de hanafuda e carrega uma caixa nas costas.',
+          'Caça demônios para curar a irmã, que virou um deles.'
+        ]
+      },
+      {
+        nome: 'Usagi Tsukino', obra: 'Sailor Moon', alias: ['usagi', 'usagi tsukino', 'sailor moon', 'serena'],
+        dicas: [
+          'Seu cabelo é loiro e preso em dois coques com maria-chiquinhas longas.',
+          'É uma colegial dorminhoca e chorona.',
+          'Luta pelo amor e pela justiça e, em nome da Lua, castiga seus inimigos.'
+        ]
+      },
+      {
+        nome: 'Satoru Gojo', obra: 'Jujutsu Kaisen', alias: ['gojo', 'satoru', 'satoru gojo', 'gojo satoru'],
+        dicas: [
+          'Seu cabelo é branco e seus olhos são azuis.',
+          'Costuma cobrir os olhos com uma venda preta ou óculos escuros.',
+          'É o feiticeiro mais forte e domina a técnica do Infinito.'
+        ]
+      },
+      {
+        nome: 'Edward Elric', obra: 'Fullmetal Alchemist', alias: ['edward', 'ed', 'edward elric', 'ed elric', 'fullmetal'],
+        dicas: [
+          'Seu cabelo é loiro, preso numa trança, e ele odeia que o chamem de baixinho.',
+          'Perdeu um braço e uma perna numa transmutação humana proibida.',
+          'Procura a Pedra Filosofal ao lado do irmão que vive dentro de uma armadura.'
+        ]
+      },
+      {
+        nome: 'Kenshin Himura', obra: 'Rurouni Kenshin', alias: ['kenshin', 'kenshin himura', 'himura kenshin', 'battosai'],
+        dicas: [
+          'Seu cabelo é vermelho e comprido, preso num rabo de cavalo.',
+          'Tem uma cicatriz em forma de cruz na bochecha esquerda.',
+          'É um andarilho com uma espada de lâmina invertida que prometeu nunca mais matar.'
+        ]
+      },
+      {
+        nome: 'Spike Spiegel', obra: 'Cowboy Bebop', alias: ['spike', 'spike spiegel'],
+        dicas: [
+          'Seu cabelo é verde-escuro e bagunçado.',
+          'Tem um olho artificial e luta muito bem com as mãos.',
+          'É um caçador de recompensas que viaja numa nave espacial.'
+        ]
+      },
+      {
+        nome: 'Mikasa Ackerman', obra: 'Attack on Titan', alias: ['mikasa', 'mikasa ackerman'],
+        dicas: [
+          'Seu cabelo é preto e curto, e ela nunca tira um cachecol vermelho.',
+          'É de uma linhagem que carrega força fora do comum.',
+          'Protege Eren desde a infância e corta titãs com lâminas gêmeas.'
+        ]
+      },
+      {
+        nome: 'Sasuke Uchiha', obra: 'Naruto', alias: ['sasuke', 'uchiha sasuke'],
+        dicas: [
+          'Seu cabelo é preto e espetado atrás, e seus olhos podem ficar vermelhos.',
+          'Viu seu clã ser massacrado quando era criança.',
+          'Busca vingança contra o próprio irmão e usa o Sharingan.'
+        ]
+      },
+      {
+        nome: 'Vegeta', obra: 'Dragon Ball', alias: ['vegeta', 'principe vegeta'],
+        dicas: [
+          'Seu cabelo é preto e sobe como uma chama.',
+          'É o príncipe de uma raça guerreira alienígena.',
+          'É o eterno rival de Goku e orgulhoso até o osso.'
+        ]
+      },
+      {
+        nome: 'Asuka Langley Soryu', obra: 'Neon Genesis Evangelion', alias: ['asuka', 'asuka langley', 'asuka langley soryu', 'asuka soryu'],
+        dicas: [
+          'Seu cabelo é ruivo e ela usa presilhas vermelhas.',
+          'É uma piloto orgulhosa e explosiva que odeia perder.',
+          'Pilota a Unidade 02 contra os Anjos.'
+        ]
+      },
+      {
+        nome: 'Rei Ayanami', obra: 'Neon Genesis Evangelion', alias: ['rei', 'rei ayanami', 'ayanami'],
+        dicas: [
+          'Seu cabelo é azul-claro e curto, e seus olhos são vermelhos.',
+          'É calada, pálida e tem um passado misterioso.',
+          'Pilota a Unidade 00 contra os Anjos.'
+        ]
+      },
+      {
+        nome: 'Killua Zoldyck', obra: 'Hunter x Hunter', alias: ['killua', 'killua zoldyck'],
+        dicas: [
+          'Seu cabelo é branco-prateado e bagunçado.',
+          'Veio de uma família de assassinos, mas fugiu de casa.',
+          'É o melhor amigo de Gon e controla eletricidade.'
+        ]
+      },
+      {
+        nome: 'Gon Freecss', obra: 'Hunter x Hunter', alias: ['gon', 'gon freecss'],
+        dicas: [
+          'Seu cabelo é preto, curto e espetado, e ele usa roupas verdes.',
+          'É um garoto otimista que cresceu numa ilha.',
+          'Quer ser um Hunter para encontrar o pai.'
+        ]
+      },
+      {
+        nome: 'Izuku Midoriya', obra: 'My Hero Academia', alias: ['izuku', 'deku', 'midoriya', 'izuku midoriya', 'midoriya izuku'],
+        dicas: [
+          'Seu cabelo é verde e cheio de cachos, e ele tem sardas.',
+          'Nasceu sem poderes num mundo cheio de super-heróis.',
+          'Herdou o poder One For All do herói All Might.'
+        ]
+      },
+      {
+        nome: 'Nezuko Kamado', obra: 'Demon Slayer', alias: ['nezuko', 'nezuko kamado', 'kamado nezuko'],
+        dicas: [
+          'Seu cabelo é preto com pontas alaranjadas, e ela usa um bambu na boca.',
+          'Foi transformada em demônio, mas protege os humanos.',
+          'É a irmã mais nova de Tanjiro.'
+        ]
+      },
+      {
+        nome: 'Itachi Uchiha', obra: 'Naruto', alias: ['itachi', 'uchiha itachi'],
+        dicas: [
+          'Seu cabelo é preto e comprido, preso num rabo baixo, com marcas fundas sob os olhos.',
+          'Massacrou o próprio clã por uma ordem secreta.',
+          'É o irmão mais velho de Sasuke e foi membro da Akatsuki.'
+        ]
+      },
+      {
+        nome: 'Anya Forger', obra: 'Spy x Family', alias: ['anya', 'anya forger'],
+        dicas: [
+          'Seu cabelo é rosa e ela tem olhos verdes grandes.',
+          'É uma criança telepata que adora amendoim.',
+          'Foi adotada por um espião e uma assassina e diz "Waku waku!".'
+        ]
+      },
+      {
+        nome: 'Lelouch Lamperouge', obra: 'Code Geass', alias: ['lelouch', 'lelouch lamperouge', 'lelouch vi britannia', 'zero'],
+        dicas: [
+          'Seu cabelo é preto e seus olhos são violeta.',
+          'É um príncipe exilado e brilhante estrategista de xadrez.',
+          'Tem o poder do Geass e lidera a rebelião como um líder mascarado.'
+        ]
+      },
+      {
+        nome: 'L Lawliet', obra: 'Death Note', alias: ['l', 'l lawliet', 'lawliet', 'ryuzaki'],
+        dicas: [
+          'Seu cabelo é preto e bagunçado, com olheiras profundas.',
+          'Senta-se de forma estranha e adora doces.',
+          'É um detetive misterioso que persegue o assassino Kira.'
+        ]
+      },
+      {
+        nome: 'Light Yagami', obra: 'Death Note', alias: ['light', 'light yagami', 'yagami light', 'kira'],
+        dicas: [
+          'Seu cabelo é castanho e ele é o aluno nota dez da escola.',
+          'Encontrou um caderno que caiu do céu.',
+          'Escreve nomes nele para matar criminosos e se faz chamar de Kira.'
+        ]
+      },
+      {
+        nome: 'Eren Yeager', obra: 'Attack on Titan', alias: ['eren', 'eren yeager', 'eren jaeger', 'jaeger eren'],
+        dicas: [
+          'Seu cabelo é castanho e curto, e seus olhos são verdes.',
+          'Jurou destruir todos os titãs depois de ver a mãe morrer.',
+          'Consegue se transformar em um titã.'
+        ]
+      }
+    ];
+
+    /* ==========================================================
+       UTILITÁRIOS
+       ========================================================== */
+    const $ = id => document.getElementById(id);
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const embaralhar = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+    const escapar = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const norm = s => String(s || '').toLowerCase().normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]/gu, '');
+
+    // Distância de Levenshtein (tolera erros de digitação no palpite)
+    function lev(a, b) {
+      const m = a.length;
+      const n = b.length;
+      if (!m) return n;
+      if (!n) return m;
+
+      let prev = Array.from({ length: n + 1 }, (_, j) => j);
+      for (let i = 1; i <= m; i++) {
+        const cur = [i];
+        for (let j = 1; j <= n; j++) {
+          cur[j] = Math.min(
+            prev[j] + 1,
+            cur[j - 1] + 1,
+            prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+          );
+        }
+        prev = cur;
+      }
+      return prev[n];
+    }
+
+    /* ==========================================================
+       API (cache local de 24h + fila com intervalo + timeout)
+       Uma consulta GraphQL traz 25 personagens completos de uma vez.
+       ========================================================== */
+    function lerCache(k) {
+      try {
+        const o = JSON.parse(localStorage.getItem(PREFIXO + k));
+        if (o && Date.now() - o.t < CACHE_TTL) return o.v;
+      } catch (e) { }
+      return null;
+    }
+
+    function gravarCache(k, v) {
+      const dado = JSON.stringify({ t: Date.now(), v });
+      try {
+        localStorage.setItem(PREFIXO + k, dado);
+      } catch (e) {
+        // storage cheio: limpa o que é nosso e tenta de novo
+        try {
+          Object.keys(localStorage)
+            .filter(x => x.startsWith(PREFIXO))
+            .forEach(x => localStorage.removeItem(x));
+          localStorage.setItem(PREFIXO + k, dado);
+        } catch (e2) { }
+      }
+    }
+
+    let ultimaReq = 0;
+    let fila = Promise.resolve();
+
+    function vez() {
+      const p = fila.then(async () => {
+        const espera = INTERVALO - (Date.now() - ultimaReq);
+        if (espera > 0) await sleep(espera);
+        ultimaReq = Date.now();
+      });
+      fila = p.catch(() => { });
+      return p;
+    }
+
+    const QUERY = `
+query ($page: Int) {
+  Page(page: $page, perPage: 25) {
+    characters(sort: FAVOURITES_DESC) {
+      id
+      name { full native alternative }
+      image { large }
+      description(asHtml: false)
+      gender
+      age
+      dateOfBirth { month day }
+      bloodType
+      siteUrl
+      media(perPage: 4, sort: POPULARITY_DESC) { nodes { title { romaji english } } }
+    }
+  }
+}`;
+
+    async function anilist(pagina) {
+      const chave = 'anilist:p' + pagina;
+      const guardado = lerCache(chave);
+      if (guardado) return guardado;
+
+      for (let t = 0; t < 2; t++) {
+        await vez();
+
+        const ctl = new AbortController();
+        const to = setTimeout(() => ctl.abort(), TIMEOUT);
+        let r;
+
+        try {
+          r = await fetch(API, {
+            method: 'POST',
+            signal: ctl.signal,
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({ query: QUERY, variables: { page: pagina } })
+          });
+        } catch (e) {
+          clearTimeout(to);
+          if (t === 1) throw new Error('rede');
+          await sleep(600);
+          continue;
+        }
+        clearTimeout(to);
+
+        if (r.status === 429) {
+          const espera = (+r.headers.get('Retry-After') || 2) * 1000;
+          if (espera > 4000) throw new Error('limite');
+          await sleep(espera);
+          continue;
+        }
+        if (!r.ok) throw new Error('http ' + r.status);
+
+        const json = await r.json();
+        const lista = json && json.data && json.data.Page && json.data.Page.characters;
+        if (!lista) throw new Error('resposta');
+
+        gravarCache(chave, lista);
+        return lista;
+      }
+      throw new Error('limite');
+    }
+
+    /* ==========================================================
+       TRANSFORMAR O PERSONAGEM DO ANILIST EM 3 DICAS
+       O AniList entrega campos prontos (gênero, idade, aniversário, tipo sanguíneo)
+       e um texto de descrição. Desse texto saem frases e, quando existirem, linhas
+       como "Hair: Blue" (viram "Seu cabelo é azul."). Nenhuma API tem a cor do cabelo
+       de todos os personagens, então ela só vira dica quando está na descrição.
+       ========================================================== */
+    const CORES = {
+      black: 'preto', brown: 'castanho', blond: 'loiro', blonde: 'loiro', blue: 'azul', red: 'vermelho',
+      white: 'branco', silver: 'prateado', green: 'verde', pink: 'rosa', purple: 'roxo', violet: 'violeta',
+      gray: 'cinza', grey: 'cinza', orange: 'laranja', yellow: 'amarelo', gold: 'dourado', golden: 'dourado',
+      dark: 'escuro', light: 'claro', and: 'e', teal: 'azul-petróleo', crimson: 'vermelho-escuro'
+    };
+    const cor = v => String(v).toLowerCase().replace(/[.;]+$/, '').replace(/[a-z]+/g, w => CORES[w] || w);
+    const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+    const IGNORAR = /^(unknown|n\/a|none|-|\?+)$/i;
+
+    // [regex da chave, grupo, gerador da dica]
+    const FICHA = [
+      [/^hair( colou?rs?)?$/, 'visual', v => `Seu cabelo é ${cor(v)}.`],
+      [/^eyes?( colou?rs?)?$/, 'visual', v => `Seus olhos são de cor ${cor(v)}.`],
+      [/^height$/, 'outro', v => `Mede ${v}.`],
+      [/^(occupation|job)$/, 'outro', v => `Ocupação: ${v}.`]
+    ];
+
+    /* tira do markdown do AniList: spoilers (~!...!~), imagens, links, html e marcadores */
+    function limparMd(md) {
+      return String(md || '').replace(/\r/g, '')
+        .replace(/~!([\s\S]*?)!~/g, ' ')
+        .replace(/img\d*%?\([^)]*\)/gi, ' ')
+        .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+        .replace(/https?:\/\/\S+/g, ' ')
+        .replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ' ')
+        .replace(/&[a-z]+;/g, ' ')
+        .replace(/[_*~`>#]+/g, '')
+        .replace(/[ \t]+/g, ' ');
+    }
+
+    function extrairFicha(texto) {
+      const achados = [];
+      const vistos = new Set();
+
+      texto.split('\n').forEach(l => {
+        l = l.trim();
+        const m = l.match(/^([A-Za-z][A-Za-z ]{1,18}):\s*(.{1,40})$/);
+        if (!m) return;
+
+        const chave = m[1].toLowerCase().trim();
+        const val = m[2].trim();
+        if (IGNORAR.test(val) || vistos.has(chave)) return;
+
+        for (const [re, grupo, fn] of FICHA) {
+          if (re.test(chave)) {
+            achados.push({ grupo, texto: fn(val) });
+            vistos.add(chave);
+            break;
+          }
+        }
+      });
+
+      return achados;
+    }
+
+    function frasesDe(texto) {
+      const linhas = texto.split('\n')
+        .map(l => l.trim())
+        // tira as linhas "Chave: valor"
+        .filter(l => l && !(l.length < 70 && /^[^.!?]{1,24}:\s*\S/.test(l)));
+
+      return linhas.join(' ').replace(/\s+/g, ' ')
+        .split(/(?<=[.!?])\s+/)
+        .map(s => s.trim())
+        .filter(s => s.length >= 30);
+    }
+
+    const cortar = s => s.length > MAX_FRASE
+      ? s.slice(0, MAX_FRASE).replace(/\s+\S*$/, '') + '…'
+      : s;
+
+    // Esconde o nome do personagem e das obras dentro das dicas
+    function mascarar(txt, termos) {
+      const ord = [...new Set(termos.filter(t => t && t.length >= 2))]
+        .sort((a, b) => b.length - a.length);
+
+      let saida = txt;
+      for (const t of ord) {
+        const re = new RegExp('(?<![\\p{L}\\p{N}])' + escapar(t) + '(?![\\p{L}\\p{N}])', 'giu');
+        saida = saida.replace(re, m => '▮'.repeat(Math.min(Math.max(m.length, 3), 7)));
+      }
+      return saida;
+    }
+
+    function partesDoNome(nome) {
+      return String(nome || '')
+        .split(/[\s,]+/)
+        .map(x => x.replace(/[^\p{L}\p{N}]/gu, ''))
+        .filter(Boolean);
+    }
+
+    function gerarAliases(nm) {
+      const set = new Set();
+      const add = s => {
+        const n = norm(s);
+        if (n.length >= 2) set.add(n);
+      };
+
+      [nm.full, nm.native, ...(nm.alternative || [])].forEach(add);
+
+      const partes = partesDoNome(nm.full);
+      add(partes.join(' '));
+      add([...partes].reverse().join(' '));
+
+      if (partes.length > 2) {
+        add(partes[0] + ' ' + partes[partes.length - 1]);
+        add(partes[partes.length - 1] + ' ' + partes[0]);
+      }
+
+      partes.forEach(p => {
+        if (p.length >= 3 && !STOP.has(p.toLowerCase())) add(p);
+      });
+
+      return [...set];
+    }
+
+    /* campos prontos do AniList */
+    function dadosEstruturados(f) {
+      const ident = [];
+      const outros = [];
+
+      const g = String(f.gender || '').toLowerCase();
+      const idadeTxt = String(f.age || '').trim();
+      const idade = /^\d+(\s*[-–]\s*\d+)?$/.test(idadeTxt) ? idadeTxt : null;
+
+      let quem = null;
+      if (g === 'male') quem = 'É um personagem masculino';
+      else if (g === 'female') quem = 'É uma personagem feminina';
+      else if (g.includes('non')) quem = 'É um personagem não binário';
+
+      if (quem) ident.push({ tipo: 'pt', texto: quem + (idade ? ` de ${idade} anos` : '') + '.' });
+      else if (idade) ident.push({ tipo: 'pt', texto: `Tem ${idade} anos.` });
+
+      if (f.bloodType) outros.push({ tipo: 'pt', texto: `Seu tipo sanguíneo é ${f.bloodType}.` });
+
+      const d = f.dateOfBirth;
+      if (d && d.month && d.day) {
+        outros.push({ tipo: 'pt', texto: `Faz aniversário em ${d.day} de ${MESES[d.month - 1]}.` });
+      }
+
+      return { ident, outros };
+    }
+
+    function montarPersonagem(f) {
+      const nm = f && f.name;
+      if (!nm || !nm.full) return null;
+
+      const nodes = (f.media && f.media.nodes) || [];
+      const titulos = nodes.map(n => n.title && (n.title.romaji || n.title.english)).filter(Boolean);
+      const titulosTodos = nodes.flatMap(n => n.title ? [n.title.romaji, n.title.english] : []).filter(Boolean);
+      const partes = partesDoNome(nm.full).filter(p => p.length >= 3);
+      const termos = [
+        nm.full, nm.native, ...(nm.alternative || []),
+        partes.join(' '), [...partes].reverse().join(' '),
+        ...partes, ...titulosTodos
+      ];
+
+      const texto = limparMd(f.description);
+      const ficha = extrairFicha(texto);
+      const visuais = ficha.filter(x => x.grupo === 'visual').map(x => ({ tipo: 'pt', texto: x.texto }));
+      const outrosD = ficha.filter(x => x.grupo === 'outro').map(x => ({ tipo: 'pt', texto: x.texto }));
+      const frases = frasesDe(texto).map(cortar).map(t => ({ tipo: 'texto', texto: t }));
+      const { ident, outros } = dadosEstruturados(f);
+
+      // aparência primeiro ("Seu cabelo é azul."), depois quem é, a descrição e os dados soltos
+      const candidatas = [...visuais, ...ident, ...frases.slice(0, 1), ...outros, ...frases.slice(1), ...outrosD];
+
+      let escolhidas = candidatas.slice(0, N_DICAS);
+      if (frases.length && !escolhidas.some(c => c.tipo === 'texto')) {
+        escolhidas = [...candidatas.slice(0, N_DICAS - 1), frases[0]];
+      }
+      if (escolhidas.length < N_DICAS) return null; // dados pobres demais
+
+      const dicas = escolhidas.map(c => ({ tipo: c.tipo, texto: mascarar(c.texto, termos) }));
+
+      return {
+        nomeBonito: nm.full,
+        kanji: nm.native || '',
+        obra: titulos[0] || 'Obra não informada',
+        url: f.siteUrl || '',
+        imagem: (f.image && f.image.large) || '',
+        aliases: gerarAliases(nm),
+        dicas,
+        fonte: 'api'
+      };
+    }
+
+    function montarLocal(c) {
+      return {
+        nomeBonito: c.nome,
+        kanji: '',
+        obra: c.obra,
+        url: '',
+        imagem: '',
+        aliases: [...new Set([c.nome, ...c.alias].map(norm))],
+        dicas: c.dicas.map(t => ({ tipo: 'pt', texto: t })),
+        fonte: 'local'
+      };
+    }
+
+    function confere(palpite, p) {
+      const n = norm(palpite);
+      if (n.length < 2) return false;
+
+      return p.aliases.some(a => {
+        if (a === n) return true;
+        const tol = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0;
+        return tol > 0 && Math.abs(a.length - n.length) <= tol && lev(a, n) <= tol;
+      });
+    }
+
+    const pontosPara = (reveladas, total) =>
+      Math.max(10, Math.round(100 * (total - reveladas + 1) / total));
+
+    /* ==========================================================
+       SORTEIO ALEATÓRIO
+       ========================================================== */
+    function novoJogo(total) {
+      return {
+        total,
+        idx: 0,
+        pontos: 0,
+        pulos: 2,
+        vidas: VIDAS,
+        morreu: false,
+        pool: [],
+        paginas: new Set(),
+        usados: new Set(),
+        usadosLocal: new Set(),
+        offline: false,
+        motivo: '',
+        prefetch: null,
+        resultados: []
+      };
+    }
+
+    async function encherPool(j) {
+      let t = 0;
+      while (!j.pool.length && t++ < 4) {
+        const pag = 1 + Math.floor(Math.random() * PAGINAS); // página aleatória
+        if (j.paginas.has(pag)) continue;
+        j.paginas.add(pag);
+        j.pool.push(...embaralhar(await anilist(pag)));      // personagem aleatório dentro dela
+      }
+    }
+
+    async function sortearApi(j) {
+      for (let i = 0; i < 80; i++) {
+        if (!j.pool.length) await encherPool(j);
+        const base = j.pool.pop();
+        if (!base) break;
+        if (j.usados.has(base.id)) continue;
+
+        const p = montarPersonagem(base);
+        if (p) {
+          j.usados.add(base.id);
+          return p;
+        }
+      }
+      throw new Error('sem-personagem');
+    }
+
+    function sortearLocal(j) {
+      let livres = LOCAL.map((c, i) => i).filter(i => !j.usadosLocal.has(i));
+      if (!livres.length) {
+        j.usadosLocal.clear();
+        livres = LOCAL.map((c, i) => i);
+      }
+      const i = livres[Math.floor(Math.random() * livres.length)];
+      j.usadosLocal.add(i);
+      return montarLocal(LOCAL[i]);
+    }
+
+    /* Nunca espera pela rede: usa personagens do AniList se eles já chegaram;
+       senão usa o banco local. Assim o jogo sempre começa na hora. */
+    function obter(j) {
+      while (j.pool.length) {
+        const base = j.pool.pop();
+        if (j.usados.has(base.id)) continue;
+
+        const p = montarPersonagem(base);
+        if (p) {
+          j.usados.add(base.id);
+          return p;
+        }
+      }
+      return sortearLocal(j);
+    }
+
+    function reabastecer(j) {
+      if (j.offline || j.carregando || j.pool.length >= 3) return;
+      j.carregando = true;
+      j.apiProm = encherPool(j)
+        .catch(e => {
+          j.offline = true;
+          j.motivo = e.message;
+        })
+        .finally(() => {
+          j.carregando = false;
+        });
+    }
+
+    /* ==========================================================
+       TRADUÇÃO (en → pt-BR, via MyMemory) — só para frases do AniList
+       ========================================================== */
+    const memTrad = new Map();
+
+    async function traduzirTexto(txt) {
+      if (memTrad.has(txt)) return memTrad.get(txt);
+
+      const guardado = lerCache('tr:' + txt);
+      if (guardado) {
+        memTrad.set(txt, guardado);
+        return guardado;
+      }
+
+      const ctl = new AbortController();
+      const to = setTimeout(() => ctl.abort(), TIMEOUT);
+
+      try {
+        const r = await fetch(
+          'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(txt) + '&langpair=en|pt-BR',
+          { signal: ctl.signal }
+        );
+        if (!r.ok) throw new Error('trad');
+
+        const j = await r.json();
+        const t = j && j.responseData && j.responseData.translatedText;
+        if (!t || /MYMEMORY WARNING/i.test(t)) throw new Error('trad');
+
+        gravarCache('tr:' + txt, t);
+        memTrad.set(txt, t);
+        return t;
+      } finally {
+        clearTimeout(to);
+      }
+    }
+
+    /* ==========================================================
+       INTERFACE
+       ========================================================== */
+    let jogo = null;
+    let atual = null;
+    let traduzir = true;
+    const C = 2 * Math.PI * 80; // circunferência do ensō
+
+    function desenharVidas(golpe) {
+      const el = $('vidas');
+      el.innerHTML = Array.from({ length: VIDAS }, (_, i) =>
+        i < jogo.vidas ? '♥' : '<span class="perdida">♥</span>'
+      ).join('');
+      el.setAttribute('aria-label', jogo.vidas + ' vidas');
+
+      if (golpe) {
+        el.classList.remove('golpe');
+        void el.offsetWidth; // reinicia a animação
+        el.classList.add('golpe');
+      }
+    }
+
+    function atualizarTopo() {
+      $('rodada').textContent = jogo.idx + 1;
+      $('total').textContent = jogo.total;
+      $('placar').textContent = jogo.pontos;
+      desenharVidas();
+    }
+
+    function atualizarPular() {
+      $('pular').textContent = `Pular (${jogo.pulos})`;
+      $('pular').disabled = jogo.pulos <= 0;
+    }
+
+    function setControles(on) {
+      ['palpite', 'btnTinta', 'pedir', 'pular', 'desistir'].forEach(id => {
+        $(id).disabled = !on;
+      });
+      if (on) atualizarPular();
+    }
+
+    function setCarregando(sim) {
+      document.body.classList.toggle('carregando', sim);
+
+      const st = $('status');
+      st.hidden = !sim;
+      st.classList.remove('erro');
+      $('tentar').hidden = true;
+
+      if (sim) {
+        $('statusTxt').textContent = 'A tinta está secando… sorteando um personagem (os botões liberam em instantes).';
+      }
+      setControles(!sim);
+    }
+
+    function mostrarErro() {
+      document.body.classList.remove('carregando');
+
+      const st = $('status');
+      st.hidden = false;
+      st.classList.add('erro');
+      $('statusTxt').textContent = 'Algo deu errado ao sortear o personagem.';
+      $('tentar').hidden = false;
+      setControles(false);
+    }
+
+    function mostrarFonte(p) {
+      $('fonte').textContent =
+        p.fonte === 'api'
+          ? 'Fonte: AniList'
+          : jogo.offline
+            ? 'O AniList não respondeu neste navegador. Usando o banco local de personagens.'
+            : 'Banco local de personagens (o AniList ainda não respondeu).';
+    }
+
+    function limparTela() {
+      $('pistas').innerHTML = '';
+      $('palpite').value = '';
+      $('dica').textContent = '';
+      $('enso').classList.remove('certo');
+      $('cn').textContent = '…';
+      $('anel').style.strokeDasharray = C;
+      $('anel').style.strokeDashoffset = C;
+    }
+
+    function criarSlots(n) {
+      for (let i = 1; i <= n; i++) {
+        const li = document.createElement('li');
+        li.className = 'bloqueada';
+        li.dataset.n = i;
+        li.textContent = 'dica selada';
+        $('pistas').appendChild(li);
+      }
+    }
+
+    async function aplicarIdioma(li) {
+      if (li.dataset.tipo !== 'texto') return; // só as frases em inglês vindas do AniList
+
+      const alvo = li.querySelector('.t');
+      const orig = li.dataset.orig;
+
+      if (!traduzir) {
+        alvo.textContent = orig;
+        return;
+      }
+
+      try {
+        const t = await traduzirTexto(orig);
+        if (traduzir) alvo.textContent = t;
+      } catch (e) {
+        $('dica').textContent = 'Tradução indisponível agora, mostrando o texto original em inglês.';
+      }
+    }
+
+    function revelar() {
+      const a = atual;
+      if (!a || a.reveladas >= a.p.dicas.length) return;
+
+      const d = a.p.dicas[a.reveladas];
+      const li = $('pistas').children[a.reveladas];
+
+      document.querySelectorAll('#pistas li.nova').forEach(x => x.classList.remove('nova'));
+
+      li.className = 'nova';
+      li.dataset.tipo = d.tipo;
+      li.dataset.orig = d.texto;
+      li.innerHTML = '';
+
+      const s = document.createElement('span');
+      s.className = 't';
+      s.textContent = d.texto;
+      li.appendChild(s);
+      aplicarIdioma(li);
+
+      a.reveladas++;
+      $('cn').textContent = a.reveladas;
+      $('anel').style.strokeDashoffset = C * (1 - (.18 + (a.reveladas / a.p.dicas.length) * .62));
+
+      if (a.reveladas >= a.p.dicas.length) $('pedir').disabled = true;
+    }
+
+    async function rodada() {
+      const j = jogo;
+      atual = null;
+      limparTela();
+      atualizarTopo();
+      setControles(false);
+
+      // na 1ª rodada, espera até 1,5 s pelo AniList (instantâneo se já estiver em cache)
+      if (j.idx === 0 && !j.pool.length && j.apiProm) {
+        await Promise.race([j.apiProm, sleep(1500)]);
+      }
+      if (j !== jogo) return;
+
+      const p = obter(j);
+      atual = { p, reveladas: 0, travado: false };
+
+      document.body.classList.remove('carregando');
+      $('status').hidden = true;
+      setControles(true);
+      mostrarFonte(p);
+      criarSlots(p.dicas.length);
+      revelar();
+      $('palpite').focus();
+      reabastecer(j);
+    }
+
+    function veuAbrir() {
+      $('veu').classList.add('on');
+    }
+
+    function veuFechar() {
+      $('veu').classList.remove('on');
+      $('rolo').classList.remove('fim');
+    }
+
+    function mostrarFim(acertou, palpite) {
+      const a = atual;
+      if (!a || a.travado) return;
+
+      a.travado = true;
+      setControles(false);
+
+      const p = a.p;
+      let ganho = 0;
+      const morreu = !acertou && jogo.vidas <= 0;
+      if (morreu) jogo.morreu = true;
+
+      if (acertou) {
+        ganho = pontosPara(a.reveladas, p.dicas.length);
+        jogo.pontos += ganho;
+        $('enso').classList.add('certo');
+        $('anel').style.strokeDashoffset = 0;
+        $('texto').textContent =
+          (palpite ? `Você disse “${palpite}” e era mesmo ${p.nomeBonito}. ` : '') +
+          (a.reveladas === 1
+            ? 'Com uma única dica. A tinta correu certa.'
+            : `Foram ${a.reveladas} dicas. O círculo se fechou.`);
+      } else if (morreu) {
+        $('texto').textContent = `Suas ${VIDAS} vidas acabaram. O personagem era ${p.nomeBonito}.`;
+      } else {
+        $('texto').textContent = 'O círculo ficou aberto. Algumas histórias não se deixam fechar de primeira.';
+      }
+
+      jogo.resultados.push({ acertou, ganho });
+      $('placar').textContent = jogo.pontos;
+
+      const h = $('hanko');
+      h.textContent = acertou ? '正解' : morreu ? '死' : '無念';
+      h.style.color = h.style.borderColor = acertou ? 'var(--shu)' : 'var(--sumi)';
+
+      const ret = $('retrato');
+      if (p.imagem) {
+        ret.src = p.imagem;
+        ret.alt = p.nomeBonito;
+        ret.hidden = false;
+      } else {
+        ret.hidden = true;
+      }
+
+      $('obra').textContent = p.obra;
+      $('nome').textContent = p.nomeBonito;
+      $('kanji').textContent = p.kanji;
+      $('ganho').textContent = `+ ${ganho} de tinta`;
+
+      const mal = $('mal');
+      if (p.url) {
+        mal.href = p.url;
+        mal.hidden = false;
+      } else {
+        mal.hidden = true;
+      }
+
+      $('copiar').hidden = true;
+      $('seguir').textContent = (morreu || jogo.idx === jogo.total - 1) ? 'Ver o rolo final' : 'Próxima rodada';
+      $('seguir').dataset.modo = 'proxima';
+
+      setTimeout(veuAbrir, acertou ? 900 : 300);
+    }
+
+    function tituloFinal() {
+      const pct = jogo.pontos / (jogo.total * 100);
+      if (pct > .75) return ['Mestre da tinta', '達人'];
+      if (pct > .45) return ['Calígrafo atento', '筆'];
+      if (pct > .2) return ['Aprendiz de pincel', '弟子'];
+      return ['Papel ainda em branco', '白'];
+    }
+
+    function fimDeJogo() {
+      const [tit, gl] = tituloFinal();
+      const titulo = jogo.morreu ? 'Sem vidas' : tit;
+      const glifo = jogo.morreu ? '死' : gl;
+
+      $('rolo').classList.add('fim');
+
+      const h = $('hanko');
+      h.textContent = glifo;
+      h.style.color = h.style.borderColor = 'var(--shu)';
+
+      $('retrato').hidden = true;
+      $('mal').hidden = true;
+      $('obra').textContent = jogo.morreu ? 'Fim de jogo' : 'Resultado final';
+      $('nome').textContent = titulo;
+      $('kanji').textContent = '';
+      $('texto').textContent =
+        (jogo.morreu ? `As ${VIDAS} vidas acabaram na rodada ${jogo.idx + 1}. ` : '') +
+        `Você juntou ${jogo.pontos} de ${jogo.total * 100} pontos de tinta.`;
+      $('ganho').textContent = jogo.resultados.map(r => r.acertou ? '●' : '○').join(' ');
+      $('seguir').textContent = 'Recomeçar';
+      $('seguir').dataset.modo = 'recomecar';
+      $('copiar').hidden = false;
+      $('copiar').textContent = 'Copiar resultado';
+
+      $('veu').classList.remove('on');
+      void $('veu').offsetWidth; // reinicia a transição
+      veuAbrir();
+    }
+
+    function iniciar() {
+      jogo = novoJogo(+$('selRodadas').value);
+      reabastecer(jogo);
+      veuFechar();
+      rodada();
+    }
+
+    /* ==========================================================
+       BOTÕES
+       ========================================================== */
+    function enviar() {
+      const a = atual;
+      if (!a || a.travado) return;
+
+      const palpite = $('palpite').value.trim();
+      if (!palpite) {
+        $('dica').textContent = 'Escreva um nome antes de soltar a tinta.';
+        $('palpite').focus();
+        return;
+      }
+
+      // compara o que o jogador escreveu com o personagem sorteado
+      if (confere(palpite, a.p)) {
+        mostrarFim(true, palpite);
+        return;
+      }
+
+      // errou: perde uma vida
+      jogo.vidas--;
+      desenharVidas(true);
+
+      const campo = $('campo');
+      campo.classList.remove('erro');
+      void campo.offsetWidth;
+      campo.classList.add('erro');
+
+      if (jogo.vidas <= 0) {
+        mostrarFim(false, palpite);
+        return;
+      }
+
+      const resta = jogo.vidas === 1 ? 'Resta 1 vida.' : `Restam ${jogo.vidas} vidas.`;
+      const temMais = a.reveladas < a.p.dicas.length;
+
+      $('dica').textContent =
+        `“${palpite}” não é o personagem. ${resta}` +
+        (temMais ? ' Uma nova dica se revelou.' : ' Não há mais dicas, mas você ainda pode tentar.');
+
+      if (temMais) revelar();
+      $('palpite').select();
+    }
+
+    $('btnTinta').addEventListener('click', enviar);
+
+    $('palpite').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        enviar();
+      }
+    });
+
+    $('pedir').addEventListener('click', () => {
+      if (!atual || atual.travado) return;
+      $('dica').textContent = '';
+      revelar();
+      $('palpite').focus();
+    });
+
+    $('pular').addEventListener('click', () => {
+      if (!atual || atual.travado || jogo.pulos <= 0) return;
+      jogo.pulos--;
+      rodada();
+    });
+
+    $('desistir').addEventListener('click', () => {
+      if (atual && !atual.travado) mostrarFim(false);
+    });
+
+    $('tentar').addEventListener('click', () => {
+      jogo.offline = true;
+      rodada();
+    });
+
+    $('btnReiniciar').addEventListener('click', iniciar);
+    $('selRodadas').addEventListener('change', iniciar);
+
+    $('btnTraduzir').addEventListener('click', () => {
+      traduzir = !traduzir;
+
+      const b = $('btnTraduzir');
+      b.setAttribute('aria-pressed', String(traduzir));
+      b.textContent = 'Traduzir dicas: ' + (traduzir ? 'sim' : 'não');
+
+      $('dica').textContent = '';
+      document.querySelectorAll('#pistas li[data-tipo="texto"]').forEach(aplicarIdioma);
+    });
+
+    $('seguir').addEventListener('click', () => {
+      if ($('seguir').dataset.modo === 'recomecar') {
+        iniciar();
+        return;
+      }
+
+      veuFechar();
+
+      if (jogo.morreu || jogo.idx === jogo.total - 1) {
+        setTimeout(fimDeJogo, 450);
+        return;
+      }
+
+      jogo.idx++;
+      setTimeout(rodada, 350);
+    });
+
+    $('copiar').addEventListener('click', async () => {
+      const [titulo] = tituloFinal();
+      const quadros = jogo.resultados.map(r => r.acertou ? '🟥' : '⬛').join('');
+      const texto = `円相 Enso · Quem sou eu?\n${jogo.pontos}/${jogo.total * 100} de tinta · ${titulo}\n${quadros}`;
+
+      try {
+        await navigator.clipboard.writeText(texto);
+        $('copiar').textContent = 'Copiado!';
+      } catch (e) {
+        window.prompt('Copie o resultado:', texto);
+      }
+    });
+
+    // se algum erro de JavaScript acontecer, ele aparece na tela em vez de o jogo parecer "morto"
+    window.addEventListener('error', e => {
+      $('dica').textContent = 'Erro no jogo: ' + e.message;
+    });
+
+    iniciar();
+  </script>
+</body>
+
+</html>
